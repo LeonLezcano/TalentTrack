@@ -19,22 +19,22 @@ export const CREDENTIAL_TYPES = {
   MEDICAL_ART: {
     id: 'MEDICAL_ART',
     label: 'Examen Ocupacional / Apto ART',
-    badgeClass: 'bg-purple-100 text-purple-800 border-purple-200'
+    badgeClass: 'bg-teal-100 text-teal-900 border-teal-300'
   },
   FORKLIFT_OPERATOR: {
     id: 'FORKLIFT_OPERATOR',
     label: 'Habilitación Autoelevador',
-    badgeClass: 'bg-amber-100 text-amber-800 border-amber-200'
+    badgeClass: 'bg-amber-100 text-amber-900 border-amber-300'
   },
   WORK_AT_HEIGHT: {
     id: 'WORK_AT_HEIGHT',
     label: 'Trabajo en Altura (Seg. e Higiene)',
-    badgeClass: 'bg-indigo-100 text-indigo-800 border-indigo-200'
+    badgeClass: 'bg-slate-200 text-slate-800 border-slate-300'
   },
   OTHER: {
     id: 'OTHER',
     label: 'Certificación Especial',
-    badgeClass: 'bg-slate-100 text-slate-800 border-slate-200'
+    badgeClass: 'bg-slate-100 text-slate-800 border-slate-300'
   }
 };
 
@@ -42,43 +42,43 @@ export const STATUS_LEVELS = {
   EXPIRED: {
     code: 'EXPIRED',
     label: 'VENCIDO',
-    badgeClass: 'inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-red-500 text-white shadow-sm animate-pulse',
-    color: '#ef4444',
+    badgeClass: 'inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-bold bg-red-700 text-white',
+    color: '#b91c1c',
     severity: 4
   },
   URGENT: {
     code: 'URGENT',
     label: 'CRÍTICO (< 7 DÍAS)',
-    badgeClass: 'inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-500 text-white shadow-sm',
-    color: '#f43f5e',
+    badgeClass: 'inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-red-100 text-red-900 border border-red-300',
+    color: '#991b1b',
     severity: 3
   },
   WARNING_HIGH: {
     code: 'WARNING_HIGH',
     label: 'ALERTA (< 15 DÍAS)',
-    badgeClass: 'inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-500 text-white shadow-sm',
-    color: '#f97316',
+    badgeClass: 'inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-orange-100 text-orange-950 border border-orange-300',
+    color: '#9a3412',
     severity: 2
   },
   WARNING_MEDIUM: {
     code: 'WARNING_MEDIUM',
     label: 'ATENCIÓN (< 30 DÍAS)',
-    badgeClass: 'inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-400 text-amber-950 shadow-sm',
-    color: '#fbbf24',
+    badgeClass: 'inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-950 border border-amber-300',
+    color: '#92400e',
     severity: 1
   },
   VALID: {
     code: 'VALID',
     label: 'VIGENTE',
-    badgeClass: 'inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-emerald-500 text-white shadow-sm',
-    color: '#10b981',
+    badgeClass: 'inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-900 border border-emerald-300',
+    color: '#065f46',
     severity: 0
   },
   NOT_APPLICABLE: {
     code: 'NOT_APPLICABLE',
     label: 'NO DEFINIDO',
-    badgeClass: 'inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs bg-slate-400 text-white shadow-sm',
-    color: '#94a3b8',
+    badgeClass: 'inline-flex items-center justify-center whitespace-nowrap px-2.5 py-1 rounded-full text-xs font-medium bg-slate-200 text-slate-800 border border-slate-300',
+    color: '#475569',
     severity: -1
   }
 };

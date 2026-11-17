@@ -1,36 +1,37 @@
 <!DOCTYPE html>
-<html lang="es" class="h-full bg-slate-100">
+<html lang="es" class="h-full bg-slate-50">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>TalentTrack - Gestión Integral de RRHH & Competencias</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👥</text></svg>">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TalentTrack: Gestion Integral de RRHH y Competencias</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%231d4ed8'/><text x='50' y='64' font-family='sans-serif' font-size='44' font-weight='bold' text-anchor='middle' fill='white'>TT</text></svg>">
   <link rel="manifest" href="./manifest.json">
-  <meta name="theme-color" content="#2563eb">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="./src/styles/app.css">
+  <meta name="theme-color" content="#1d4ed8">
+  <link rel="stylesheet" href="./styles.css">
 </head>
-<body class="h-full flex flex-col font-sans text-slate-800 antialiased selection:bg-blue-500 selection:text-white bg-slate-50">
+<body class="h-full flex flex-col font-sans text-slate-800 antialiased selection:bg-blue-700 selection:text-white bg-slate-50">
 
   <!-- Mobile Top Bar (Solo visible en pantallas pequeñas cuando está autenticado como HR_ADMIN) -->
-  <header id="mobile-header" class="hidden no-print lg:hidden bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
-    <div class="px-4 py-3 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <button data-action="toggle-mobile-drawer" class="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-xl transition" title="Abrir Menú">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+  <header id="mobile-header" class="hidden no-print lg:hidden bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="px-3 py-2 flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2">
+        <button type="button" data-action="toggle-mobile-drawer" class="touch-target inline-flex items-center justify-center p-2 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition" aria-label="Abrir menú de navegación" title="Abrir Menú">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
         <div class="flex items-center gap-2">
-          <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white text-sm font-black shadow-xs">TT</div>
-          <span class="font-extrabold text-base tracking-tight text-slate-900">TalentTrack</span>
-          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">v1.0.11</span>
+          <div class="w-8 h-8 rounded-lg bg-blue-700 flex items-center justify-center text-white text-sm font-bold">TT</div>
+          <span class="font-bold text-base tracking-tight text-slate-900">TalentTrack</span>
         </div>
       </div>
-      <div class="flex items-center gap-2">
-        <button data-action="switch-tab" data-id="dashboard" class="relative p-2 text-slate-500 hover:text-slate-800 rounded-xl hover:bg-slate-100" title="Ver Alertas">
-          🔔
-          <span id="mobile-pending-alerts-badge" class="hidden absolute top-1 right-1 w-4 h-4 bg-red-500 text-white text-[9px] font-black rounded-full flex items-center justify-center">0</span>
+      <div class="flex items-center gap-1.5">
+        <button type="button" data-action="toggle-theme" data-theme-toggle class="touch-target inline-flex items-center justify-center p-2 text-slate-700 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition" aria-label="Cambiar tema claro u oscuro" aria-pressed="false" title="Cambiar tema">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
-        <button data-action="logout" class="px-2.5 py-1 text-xs font-semibold text-red-600 hover:bg-red-50 rounded-lg transition">
+        <button type="button" data-action="switch-tab" data-id="dashboard" class="touch-target relative inline-flex items-center justify-center p-2 text-slate-700 hover:text-slate-900 rounded-lg hover:bg-slate-100 transition" aria-label="Ver alertas de vencimiento" title="Ver Alertas">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path stroke-linecap="round" stroke-linejoin="round" d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span id="mobile-pending-alerts-badge" class="hidden absolute top-1 right-1 min-w-[18px] h-[18px] px-1 bg-red-700 text-white text-xs font-bold rounded-full flex items-center justify-center">0</span>
+        </button>
+        <button type="button" data-action="logout" class="touch-target inline-flex items-center justify-center px-3 py-2 text-xs font-semibold text-red-700 hover:bg-red-50 rounded-lg transition">
           Salir
         </button>
       </div>
@@ -38,139 +39,142 @@
   </header>
 
   <!-- Backdrop para Drawer Móvil -->
-  <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/40 backdrop-blur-xs z-40 hidden lg:hidden transition-opacity"></div>
+  <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-900/50 z-40 hidden lg:hidden transition-opacity"></div>
 
-  <!-- Sidebar Lateral Blanco / Minimalista (Desktop Collapsible & Mobile Drawer) -->
-  <aside id="app-sidebar" class="hidden no-print fixed top-0 bottom-0 left-0 z-50 bg-white border-r border-slate-200 flex flex-col transition-all duration-300 ease-in-out -translate-x-full lg:translate-x-0 w-64 shadow-xs">
-    
+  <!-- Sidebar Lateral (Desktop Collapsible & Mobile Drawer) -->
+  <aside id="app-sidebar" class="hidden no-print fixed top-0 bottom-0 left-0 z-50 bg-white border-r border-slate-200 flex flex-col transition-all duration-200 ease-in-out -translate-x-full lg:translate-x-0 w-64">
+
     <!-- Encabezado del Sidebar -->
-    <div class="p-4 border-b border-slate-100 flex items-center justify-between">
+    <div class="p-4 border-b border-slate-200 flex items-center justify-between gap-2">
       <div class="flex items-center gap-3 overflow-hidden">
-        <div class="w-10 h-10 rounded-xl bg-blue-600 shrink-0 flex items-center justify-center text-white text-base font-black shadow-inner">
+        <div class="w-10 h-10 rounded-lg bg-blue-700 shrink-0 flex items-center justify-center text-white text-base font-bold">
           TT
         </div>
         <div class="sidebar-text truncate">
-          <div class="flex items-center gap-2">
-            <span class="font-extrabold text-base tracking-tight text-slate-900">TalentTrack</span>
-            <span class="px-1.5 py-0.2 rounded text-[10px] font-bold bg-blue-50 text-blue-700 border border-blue-200">v1.0.11</span>
-          </div>
-          <p class="text-[11px] text-slate-400">RRHH & Operaciones</p>
+          <span class="font-bold text-base tracking-tight text-slate-900 block">TalentTrack</span>
+          <p class="text-xs text-slate-600">RRHH y Operaciones</p>
         </div>
       </div>
 
       <!-- Botón Colapsar en Desktop -->
-      <button data-action="toggle-sidebar" class="hidden lg:flex p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition" title="Colapsar / Expandir Barra Lateral">
-        <svg id="sidebar-toggle-icon" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
+      <button type="button" data-action="toggle-sidebar" class="touch-target hidden lg:inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition" aria-label="Colapsar o expandir barra lateral" title="Colapsar / Expandir Barra Lateral">
+        <svg id="sidebar-toggle-icon" class="w-5 h-5 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>
       </button>
 
       <!-- Botón Cerrar en Móvil -->
-      <button data-action="close-mobile-drawer" class="lg:hidden p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      <button type="button" data-action="close-mobile-drawer" class="touch-target lg:hidden inline-flex items-center justify-center p-2 rounded-lg text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition" aria-label="Cerrar menú lateral">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
 
-    <!-- Ficha de Empresa Activa -->
-    <div id="sidebar-company-card" class="p-3 mx-3 my-2 bg-slate-50 border border-slate-200/80 rounded-xl sidebar-text">
-      <p class="text-[10px] uppercase tracking-wider font-bold text-slate-400">Empresa Activa</p>
-      <p id="header-company-name" class="text-xs font-bold text-slate-800 truncate"></p>
-      <p id="sidebar-company-industry" class="text-[11px] text-slate-500 truncate"></p>
+    <!-- Ficha de Empresa Activa (jerarquía plana con divisor) -->
+    <div id="sidebar-company-card" class="px-4 py-3 border-b border-slate-200 sidebar-text">
+      <p class="text-xs uppercase tracking-wider font-semibold text-slate-600">Empresa Activa</p>
+      <p id="header-company-name" class="text-sm font-bold text-slate-900 truncate mt-0.5"></p>
+      <p id="sidebar-company-industry" class="text-xs text-slate-600 truncate"></p>
     </div>
 
     <!-- Menú de Navegación Vertical -->
-    <nav class="flex-1 overflow-y-auto px-3 py-2 space-y-4">
-      
+    <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-4" role="tablist" aria-label="Módulos principales de RRHH">
+
       <!-- Grupo: Operaciones Diarias -->
       <div class="space-y-1">
-        <p class="sidebar-text px-2 text-[10px] uppercase font-bold tracking-wider text-slate-400">Operaciones</p>
-        
-        <button data-action="switch-tab" data-id="dashboard" data-nav-tab="dashboard" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition group" title="Dashboard & Alertas">
-          <span class="text-base shrink-0">📊</span>
-          <span class="sidebar-text truncate flex-1 text-left">Dashboard & Alertas</span>
-          <span id="pending-alerts-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-red-100 text-red-700 border border-red-200">0</span>
+        <p class="sidebar-text px-2 text-xs uppercase font-semibold tracking-wider text-slate-600">Operaciones</p>
+
+        <button type="button" role="tab" aria-selected="false" data-action="switch-tab" data-id="dashboard" data-nav-tab="dashboard" class="touch-target w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition" title="Dashboard y Alertas">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+          <span class="sidebar-text truncate flex-1 text-left">Dashboard y Alertas</span>
+          <span id="pending-alerts-badge" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-red-100 text-red-900 border border-red-300">0</span>
         </button>
 
-        <button data-action="switch-tab" data-id="employees" data-nav-tab="employees" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition group" title="Legajos de Personal">
-          <span class="text-base shrink-0">👥</span>
+        <button type="button" role="tab" aria-selected="false" data-action="switch-tab" data-id="employees" data-nav-tab="employees" class="touch-target w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition" title="Legajos de Personal">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           <span class="sidebar-text truncate flex-1 text-left">Legajos (Personal)</span>
         </button>
 
-        <button data-action="switch-tab" data-id="epp" data-nav-tab="epp" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition group" title="EPP & Dotación (Res. SRT 299/11)">
-          <span class="text-base shrink-0">🦺</span>
-          <span class="sidebar-text truncate flex-1 text-left">EPP & Dotación</span>
-          <span id="pending-epp-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 border border-amber-200">0</span>
+        <button type="button" role="tab" aria-selected="false" data-action="switch-tab" data-id="epp" data-nav-tab="epp" class="touch-target w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition" title="EPP y Dotación (Res. SRT 299/11)">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span class="sidebar-text truncate flex-1 text-left">EPP y Dotación</span>
+          <span id="pending-epp-badge" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-950 border border-amber-300">0</span>
         </button>
 
-        <button data-action="switch-tab" data-id="leaves" data-nav-tab="leaves" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition group" title="Vacaciones & Licencias">
-          <span class="text-base shrink-0">🏖️</span>
-          <span class="sidebar-text truncate flex-1 text-left">Vacaciones & Licencias</span>
-          <span id="pending-leaves-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 border border-purple-200">0</span>
+        <button type="button" role="tab" aria-selected="false" data-action="switch-tab" data-id="leaves" data-nav-tab="leaves" class="touch-target w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition" title="Vacaciones y Licencias">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+          <span class="sidebar-text truncate flex-1 text-left">Vacaciones y Licencias</span>
+          <span id="pending-leaves-badge" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-950 border border-amber-300">0</span>
         </button>
 
-        <button data-action="switch-tab" data-id="payroll" data-nav-tab="payroll" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition group" title="Liquidación & Recibos">
-          <span class="text-base shrink-0">💵</span>
-          <span class="sidebar-text truncate flex-1 text-left">Liquidación & Recibos</span>
-          <span id="pending-payslips-badge" class="hidden px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">0</span>
+        <button type="button" role="tab" aria-selected="false" data-action="switch-tab" data-id="payroll" data-nav-tab="payroll" class="touch-target w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition" title="Liquidación y Recibos">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></svg>
+          <span class="sidebar-text truncate flex-1 text-left">Liquidación y Recibos</span>
+          <span id="pending-payslips-badge" class="hidden px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300">0</span>
         </button>
       </div>
 
-      <!-- Grupo: Desarrollo & Compliance -->
-      <div class="space-y-1 pt-2 border-t border-slate-100">
-        <p class="sidebar-text px-2 text-[10px] uppercase font-bold tracking-wider text-slate-400">Desarrollo & Normas</p>
+      <!-- Grupo: Desarrollo y Compliance -->
+      <div class="space-y-1 pt-3 border-t border-slate-200">
+        <p class="sidebar-text px-2 text-xs uppercase font-semibold tracking-wider text-slate-600">Desarrollo y Normas</p>
 
-        <button data-action="switch-tab" data-id="skills" data-nav-tab="skills" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition group" title="Buscador de Skills">
-          <span class="text-base shrink-0">🎯</span>
+        <button type="button" role="tab" aria-selected="false" data-action="switch-tab" data-id="skills" data-nav-tab="skills" class="touch-target w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition" title="Buscador de Skills">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
           <span class="sidebar-text truncate flex-1 text-left">Buscador de Skills</span>
         </button>
 
-        <button data-action="switch-tab" data-id="training" data-nav-tab="training" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition group" title="Agenda & Firmas">
-          <span class="text-base shrink-0">🎓</span>
-          <span class="sidebar-text truncate flex-1 text-left">Agenda & Firmas</span>
+        <button type="button" role="tab" aria-selected="false" data-action="switch-tab" data-id="training" data-nav-tab="training" class="touch-target w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition" title="Agenda y Firmas">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span class="sidebar-text truncate flex-1 text-left">Agenda y Firmas</span>
         </button>
 
-        <button data-action="switch-tab" data-id="reports" data-nav-tab="reports" class="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium text-slate-600 hover:text-slate-900 hover:bg-slate-100/80 transition group" title="Auditoría & Exportar">
-          <span class="text-base shrink-0">📋</span>
-          <span class="sidebar-text truncate flex-1 text-left">Auditoría & Exportar</span>
+        <button type="button" role="tab" aria-selected="false" data-action="switch-tab" data-id="reports" data-nav-tab="reports" class="touch-target w-full flex items-center gap-3 px-3 py-2.5 rounded-lg text-xs font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-100 transition" title="Auditoría y Exportar">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg>
+          <span class="sidebar-text truncate flex-1 text-left">Auditoría y Exportar</span>
         </button>
       </div>
 
     </nav>
 
-    <!-- Pie del Sidebar: Usuario & Cerrar Sesión -->
-    <div class="p-3 border-t border-slate-100 bg-slate-50/50">
+    <!-- Pie del Sidebar: Tema, Usuario y Cerrar Sesión -->
+    <div class="p-3 border-t border-slate-200 space-y-2">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 overflow-hidden sidebar-text">
-          <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center font-bold text-xs shrink-0">
-            👤
+          <div class="w-9 h-9 rounded-full bg-blue-100 text-blue-800 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
           </div>
           <div class="truncate">
-            <p id="header-user-name" class="text-xs font-bold text-slate-800 truncate"></p>
-            <p class="text-[10px] text-slate-400">Administrador RRHH</p>
+            <p id="header-user-name" class="text-xs font-bold text-slate-900 truncate"></p>
+            <p class="text-xs text-slate-600">Administrador RRHH</p>
           </div>
         </div>
-        <button data-action="logout" class="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition shrink-0" title="Cerrar Sesión Segura">
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
-        </button>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" data-action="toggle-theme" data-theme-toggle class="touch-target inline-flex items-center justify-center p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition" aria-label="Cambiar tema claro u oscuro" aria-pressed="false" title="Cambiar Tema">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+          </button>
+          <button type="button" data-action="logout" class="touch-target inline-flex items-center justify-center p-2 text-slate-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition" aria-label="Cerrar sesión segura" title="Cerrar Sesión Segura">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+          </button>
+        </div>
       </div>
+      <p class="sidebar-text text-xs text-slate-600 px-1">TalentTrack v1.0.12</p>
     </div>
 
   </aside>
 
   <!-- Encabezado de Impresión Limpia (print-only) -->
   <div class="hidden print-only p-6 border-b border-slate-300">
-    <div class="flex justify-between items-center">
+    <div class="flex justify-between items-center gap-4">
       <div>
-        <h1 class="text-2xl font-bold text-slate-900">TalentTrack — Acta Oficial de RRHH</h1>
+        <p class="text-2xl font-bold text-slate-900">TalentTrack: Acta Oficial de RRHH</p>
         <p class="text-xs text-slate-600">Registro de Cumplimiento Normativo, Habilitaciones y Capacitaciones</p>
       </div>
-      <div class="text-right text-xs text-slate-500">
+      <div class="text-right text-xs text-slate-600">
         <p>Validez Laboral y Cumplimiento Normativo</p>
-        <p>Impreso: Noviembre 2026</p>
+        <p>Impreso: <span id="print-date-value"></span></p>
       </div>
     </div>
   </div>
 
   <!-- Contenedor Principal Adaptativo a la Barra Lateral -->
-  <div id="main-content-layout" class="flex-1 flex flex-col transition-all duration-300 ease-in-out lg:ml-64 min-w-0">
+  <div id="main-content-layout" class="flex-1 flex flex-col transition-all duration-200 ease-in-out lg:ml-64 min-w-0">
     <!-- Vista Principal Dinámica -->
     <main id="app-view" class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8"></main>
   </div>
@@ -181,7 +185,8 @@
   <!-- Alertas Toast -->
   <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
-  <!-- Script principal -->
-  <script type="module" src="./src/main.js?v=1.0.11"></script>
+  <!-- Script principal y registro PWA -->
+  <script type="module" src="./src/main.js"></script>
+  <script type="module" src="./src/sw-register.js"></script>
 </body>
 </html>

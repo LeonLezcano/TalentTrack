@@ -7,7 +7,7 @@ export const LEAVE_TYPES = {
   VACATION: {
     code: 'VACATION',
     label: 'Vacaciones Ordinarias',
-    icon: '🏖️',
+    icon: 'calendar',
     isPaid: true,
     requiresCertificate: false,
     description: 'Descanso anual remunerado según antigüedad (Art. 150 LCT).'
@@ -15,7 +15,7 @@ export const LEAVE_TYPES = {
   MEDICAL: {
     code: 'MEDICAL',
     label: 'Licencia Médica / Enfermedad',
-    icon: '🩺',
+    icon: 'shield',
     isPaid: true,
     requiresCertificate: true,
     description: 'Enfermedad inculpable o accidente con certificado médico obligatorio (Art. 208 LCT).'
@@ -23,7 +23,7 @@ export const LEAVE_TYPES = {
   MATERNITY_PATERNITY: {
     code: 'MATERNITY_PATERNITY',
     label: 'Maternidad / Nacimiento',
-    icon: '👶',
+    icon: 'users',
     isPaid: true,
     requiresCertificate: true,
     description: 'Licencia especial por nacimiento de hijo/a.'
@@ -31,7 +31,7 @@ export const LEAVE_TYPES = {
   BEREAVEMENT: {
     code: 'BEREAVEMENT',
     label: 'Duelo Familiar',
-    icon: '🕯️',
+    icon: 'clock',
     isPaid: true,
     requiresCertificate: true,
     description: 'Fallecimiento de cónyuge, hijos o padres (3 días corr.) o hermanos (1 día).'
@@ -39,7 +39,7 @@ export const LEAVE_TYPES = {
   STUDY_EXAM: {
     code: 'STUDY_EXAM',
     label: 'Examen de Estudio',
-    icon: '🎓',
+    icon: 'graduation',
     isPaid: true,
     requiresCertificate: true,
     description: 'Examen en enseñanza media o universitaria (hasta 2 días por examen, máx. 10 al año).'
@@ -47,7 +47,7 @@ export const LEAVE_TYPES = {
   UNPAID_SPECIAL: {
     code: 'UNPAID_SPECIAL',
     label: 'Licencia Sin Goce de Sueldo',
-    icon: '📋',
+    icon: 'clipboard',
     isPaid: false,
     requiresCertificate: false,
     description: 'Permiso acordado entre las partes sin remuneración.'
@@ -58,22 +58,22 @@ export const LEAVE_STATUS = {
   PENDING: {
     code: 'PENDING',
     label: 'Pendiente de Aprobación',
-    badgeClass: 'bg-amber-50 text-amber-700 border border-amber-200'
+    badgeClass: 'bg-amber-100 text-amber-950 border border-amber-300'
   },
   APPROVED: {
     code: 'APPROVED',
     label: 'Aprobada',
-    badgeClass: 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+    badgeClass: 'bg-emerald-100 text-emerald-900 border border-emerald-300'
   },
   REJECTED: {
     code: 'REJECTED',
     label: 'Rechazada',
-    badgeClass: 'bg-rose-50 text-rose-700 border border-rose-200'
+    badgeClass: 'bg-red-100 text-red-900 border border-red-300'
   },
   CANCELLED: {
     code: 'CANCELLED',
     label: 'Cancelada',
-    badgeClass: 'bg-slate-50 text-slate-600 border border-slate-200'
+    badgeClass: 'bg-slate-200 text-slate-800 border border-slate-300'
   }
 };
 

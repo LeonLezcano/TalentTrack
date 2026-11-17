@@ -3,11 +3,11 @@
  */
 
 export const TRAINING_CATEGORIES = {
-  ALIMENTOS_BPM: { label: 'BPM & Inocuidad de Alimentos', color: 'bg-emerald-100 text-emerald-800' },
-  SEGURIDAD_HIGIENE: { label: 'Seguridad e Higiene Laboral', color: 'bg-amber-100 text-amber-900' },
-  MANEJO_DEFENSIVO: { label: 'Manejo Defensivo y Seguridad Vial', color: 'bg-blue-100 text-blue-800' },
-  TECNICO_OPERATIVO: { label: 'Técnico & Operaciones Industriales', color: 'bg-indigo-100 text-indigo-800' },
-  CALIDAD_ISO: { label: 'Normas de Calidad & Procesos', color: 'bg-purple-100 text-purple-900' }
+  ALIMENTOS_BPM: { label: 'BPM & Inocuidad de Alimentos', color: 'bg-emerald-100 text-emerald-900' },
+  SEGURIDAD_HIGIENE: { label: 'Seguridad e Higiene Laboral', color: 'bg-amber-100 text-amber-950' },
+  MANEJO_DEFENSIVO: { label: 'Manejo Defensivo y Seguridad Vial', color: 'bg-blue-100 text-blue-900' },
+  TECNICO_OPERATIVO: { label: 'Técnico & Operaciones Industriales', color: 'bg-slate-200 text-slate-800' },
+  CALIDAD_ISO: { label: 'Normas de Calidad & Procesos', color: 'bg-teal-100 text-teal-900' }
 };
 
 export class TrainingEngine {

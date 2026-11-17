@@ -5,6 +5,7 @@
 export const INITIAL_COMPANIES = [
   {
     id: 'comp_alimentos',
+    isDemo: true,
     name: 'Frigorífico & Lácteos La Huella S.A.',
     cuit: '30-71458923-4',
     industry: 'Alimentos & Bebidas',
@@ -33,6 +34,7 @@ export const INITIAL_COMPANIES = [
   },
   {
     id: 'comp_logistica',
+    isDemo: true,
     name: 'TransAndina Logística & Cargas S.R.L.',
     cuit: '30-68954120-7',
     industry: 'Transporte & Distribución',
@@ -349,7 +351,7 @@ export const EPP_CATALOG = {
     category: 'Protección de Pies',
     standard: 'Sello S (Res. SICyM 896/99) / IRAM 3610',
     renewalDays: 180, // Recambio semestral obligatorio
-    icon: '👢'
+    icon: 'shield'
   },
   CHALECO_REFLECTIVO: {
     id: 'CHALECO_REFLECTIVO',
@@ -357,7 +359,7 @@ export const EPP_CATALOG = {
     category: 'Visibilidad / Seguridad Vial',
     standard: 'IRAM 3859 / Clase 2',
     renewalDays: 365,
-    icon: '🦺'
+    icon: 'shield'
   },
   PROTECTOR_AUDITIVO: {
     id: 'PROTECTOR_AUDITIVO',
@@ -365,7 +367,7 @@ export const EPP_CATALOG = {
     category: 'Protección Auditiva',
     standard: 'IRAM 4060 / ANSI S3.19',
     renewalDays: 180,
-    icon: '🎧'
+    icon: 'shield'
   },
   CASCO_SEGURIDAD: {
     id: 'CASCO_SEGURIDAD',
@@ -373,7 +375,7 @@ export const EPP_CATALOG = {
     category: 'Protección Craneana',
     standard: 'IRAM 3620 / Tipo 1',
     renewalDays: 730,
-    icon: '⛑️'
+    icon: 'shield'
   },
   GUANTES_NITRILO: {
     id: 'GUANTES_NITRILO',
@@ -381,7 +383,7 @@ export const EPP_CATALOG = {
     category: 'Protección de Manos',
     standard: 'IRAM 3607 / EN 388',
     renewalDays: 60,
-    icon: '🧤'
+    icon: 'shield'
   },
   ANTIPARRAS_SEGURIDAD: {
     id: 'ANTIPARRAS_SEGURIDAD',
@@ -389,7 +391,7 @@ export const EPP_CATALOG = {
     category: 'Protección Ocular',
     standard: 'IRAM 3630 / ANSI Z87.1',
     renewalDays: 365,
-    icon: '🥽'
+    icon: 'shield'
   },
   FAJA_LUMBAR: {
     id: 'FAJA_LUMBAR',
@@ -397,7 +399,7 @@ export const EPP_CATALOG = {
     category: 'Ergonomía / Levantamiento de Cargas',
     standard: 'Res. SRT 886/15',
     renewalDays: 365,
-    icon: '🥋'
+    icon: 'shield'
   }
 };
 
@@ -536,7 +538,8 @@ export const INITIAL_PAYROLLS = [
         signedAt: '2026-11-05T09:15:00.000Z',
         signature: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iNDAiPjxwYXRoIGQ9Ik0xMCAzMCBRIDMwIDUgNTAgMjAgVCA5MCAxMCIgc3Ryb2tlPSIjMWUzYThhIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz48L3N2Zz4=',
         signatureHash: 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-        ipAddress: '190.183.45.12',
+        ipAddress: null,
+        isDemo: true,
         totalRemunerativo: 1323000,
         totalNoRemunerativo: 165000,
         totalBruto: 1488000,
@@ -608,7 +611,8 @@ export const INITIAL_PAYROLLS = [
         signedAt: '2026-11-04T19:00:00.000Z',
         signature: 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMDAiIGhlaWdodD0iNDAiPjxwYXRoIGQ9Ik0xMCAyMCBMIDMwIDEwIEwgNTAgMzAgTCA5MCAxNSIgc3Ryb2tlPSIjMTU4MDNkIiBzdHJva2Utd2lkdGg9IjIiIGZpbGw9Im5vbmUiLz48L3N2Zz4=',
         signatureHash: '4a44dc81014a938c525f23bc117183eef53e2069cb6e1b6f00e9323c9ff4c295',
-        ipAddress: '181.44.120.9',
+        ipAddress: null,
+        isDemo: true,
         totalRemunerativo: 1552500,
         totalNoRemunerativo: 0,
         totalBruto: 1552500,

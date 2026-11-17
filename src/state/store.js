@@ -53,13 +53,14 @@ class Store {
       const storedPayrolls = this._getStorageJSON('payrolls');
       const storedCct = this._getStorageJSON('cctConfigs');
 
-      this.companies = (storedCompanies && storedCompanies.length > 0) ? storedCompanies : JSON.parse(JSON.stringify(INITIAL_COMPANIES));
-      this.users = (storedUsers && storedUsers.length > 0) ? storedUsers : JSON.parse(JSON.stringify(INITIAL_USERS));
-      this.employees = (storedEmployees && storedEmployees.length > 0) ? storedEmployees : JSON.parse(JSON.stringify(INITIAL_EMPLOYEES));
-      this.courses = (storedCourses && storedCourses.length > 0) ? storedCourses : JSON.parse(JSON.stringify(INITIAL_COURSES));
-      this.eppDeliveries = (storedEpp && storedEpp.length > 0) ? storedEpp : JSON.parse(JSON.stringify(INITIAL_EPP_DELIVERIES));
-      this.leaves = (storedLeaves && storedLeaves.length > 0) ? storedLeaves : JSON.parse(JSON.stringify(INITIAL_LEAVES));
-      this.payrolls = (storedPayrolls && storedPayrolls.length > 0) ? storedPayrolls : JSON.parse(JSON.stringify(INITIAL_PAYROLLS));
+      const tagDemo = (arr) => arr.map(item => ({ ...item, isDemo: true }));
+      this.companies = (storedCompanies && storedCompanies.length > 0) ? storedCompanies : tagDemo(JSON.parse(JSON.stringify(INITIAL_COMPANIES)));
+      this.users = (storedUsers && storedUsers.length > 0) ? storedUsers : tagDemo(JSON.parse(JSON.stringify(INITIAL_USERS)));
+      this.employees = (storedEmployees && storedEmployees.length > 0) ? storedEmployees : tagDemo(JSON.parse(JSON.stringify(INITIAL_EMPLOYEES)));
+      this.courses = (storedCourses && storedCourses.length > 0) ? storedCourses : tagDemo(JSON.parse(JSON.stringify(INITIAL_COURSES)));
+      this.eppDeliveries = (storedEpp && storedEpp.length > 0) ? storedEpp : tagDemo(JSON.parse(JSON.stringify(INITIAL_EPP_DELIVERIES)));
+      this.leaves = (storedLeaves && storedLeaves.length > 0) ? storedLeaves : tagDemo(JSON.parse(JSON.stringify(INITIAL_LEAVES)));
+      this.payrolls = (storedPayrolls && storedPayrolls.length > 0) ? storedPayrolls : tagDemo(JSON.parse(JSON.stringify(INITIAL_PAYROLLS)));
       this.cctConfigs = (storedCct && Object.keys(storedCct).length > 0) ? storedCct : {};
 
       this._saveAll();
@@ -73,6 +74,12 @@ class Store {
 
     this.isInitialized = true;
     this.notify();
+  }
+
+  isDemoDataActive() {
+    const comp = this.getCurrentCompany();
+    if (comp?.isDemo) return true;
+    return this.employees.some(e => e.isDemo && e.companyId === this.activeSession?.companyId);
   }
 
   // --- Sesión y Seguridad (Regla 24) ---
@@ -311,9 +318,12 @@ class Store {
     return newCourse;
   }
 
-  signParticipant(courseId, employeeId, { signature, signatureHash, score, passed = true }) {
+  signParticipant(courseId, employeeId, { signature, signatureHash, score = null, passed = false }) {
     const course = this.getCourseById(courseId);
     if (!course) return false;
+
+    const normalizedScore = (score !== undefined && score !== null && score !== '') ? Number(score) : null;
+    const isPassed = Boolean(passed);
 
     let participant = (course.participants || []).find(p => p.employeeId === employeeId);
     if (!participant) {
@@ -322,8 +332,8 @@ class Store {
         employeeId,
         employeeName: emp ? `${emp.firstName} ${emp.lastName}` : 'Participante',
         attended: true,
-        passed,
-        score: score || 10,
+        passed: isPassed,
+        score: normalizedScore,
         signature,
         signatureHash,
         signedAt: new Date().toISOString()
@@ -332,8 +342,8 @@ class Store {
       course.participants.push(participant);
     } else {
       participant.attended = true;
-      participant.passed = passed;
-      participant.score = score !== undefined ? score : participant.score;
+      participant.passed = isPassed;
+      participant.score = normalizedScore !== null ? normalizedScore : participant.score;
       participant.signature = signature;
       participant.signatureHash = signatureHash;
       participant.signedAt = new Date().toISOString();
@@ -432,13 +442,14 @@ class Store {
 
   restoreDemoData() {
     this._removeStorageItem(PURGE_FLAG_KEY);
-    this.companies = JSON.parse(JSON.stringify(INITIAL_COMPANIES));
-    this.users = JSON.parse(JSON.stringify(INITIAL_USERS));
-    this.employees = JSON.parse(JSON.stringify(INITIAL_EMPLOYEES));
-    this.courses = JSON.parse(JSON.stringify(INITIAL_COURSES));
-    this.eppDeliveries = JSON.parse(JSON.stringify(INITIAL_EPP_DELIVERIES));
-    this.leaves = JSON.parse(JSON.stringify(INITIAL_LEAVES));
-    this.payrolls = JSON.parse(JSON.stringify(INITIAL_PAYROLLS));
+    const tagDemo = (arr) => arr.map(item => ({ ...item, isDemo: true }));
+    this.companies = tagDemo(JSON.parse(JSON.stringify(INITIAL_COMPANIES)));
+    this.users = tagDemo(JSON.parse(JSON.stringify(INITIAL_USERS)));
+    this.employees = tagDemo(JSON.parse(JSON.stringify(INITIAL_EMPLOYEES)));
+    this.courses = tagDemo(JSON.parse(JSON.stringify(INITIAL_COURSES)));
+    this.eppDeliveries = tagDemo(JSON.parse(JSON.stringify(INITIAL_EPP_DELIVERIES)));
+    this.leaves = tagDemo(JSON.parse(JSON.stringify(INITIAL_LEAVES)));
+    this.payrolls = tagDemo(JSON.parse(JSON.stringify(INITIAL_PAYROLLS)));
     this.cctConfigs = {};
 
     // Sesión por defecto en demo para pruebas inmediatas
@@ -809,7 +820,7 @@ class Store {
     return payroll;
   }
 
-  signPayslip(payrollId, payslipId, { signature, signatureHash, ipAddress = '127.0.0.1' }) {
+  signPayslip(payrollId, payslipId, { signature, signatureHash, ipAddress = null }) {
     if (!this.isAuthenticated()) {
       throw new Error('Debe iniciar sesión para firmar el recibo de sueldo.');
     }

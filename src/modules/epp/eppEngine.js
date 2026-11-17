@@ -41,7 +41,7 @@ export class EppEngine {
     const expired = [];
 
     mandatoryEppIds.forEach(eppId => {
-      const catalogItem = EPP_CATALOG[eppId] || { name: eppId, standard: 'Sello S / IRAM', icon: '🦺' };
+      const catalogItem = EPP_CATALOG[eppId] || { name: eppId, standard: 'Sello S / IRAM', icon: 'shield' };
       // Buscar la entrega más reciente para este EPP
       const matchingDeliveries = empDeliveries
         .filter(d => d.eppId === eppId)

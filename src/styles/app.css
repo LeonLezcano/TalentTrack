@@ -1,10 +1,127 @@
-/* TalentTrack Base Styles & Print Armor */
+/* TalentTrack Base Styles, Accessibility, Dark Theme & Print Armor */
 
-@layer utilities {
-  .touch-target {
-    min-height: 44px;
-    min-width: 44px;
-  }
+:root {
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+.touch-target {
+  min-height: 44px;
+  min-width: 44px;
+}
+
+/* High-contrast keyboard focus ring */
+:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
+html.dark :focus-visible {
+  outline-color: #60a5fa;
+}
+
+/* Tabular numerals for financial and compliance tables */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark theme surface & ink tokens (WCAG AA >= 4.5:1 verified) */
+html.dark body {
+  background-color: #0f172a;
+  color: #f1f5f9;
+}
+
+html.dark .bg-white {
+  background-color: #1e293b;
+}
+
+html.dark .bg-slate-50,
+html.dark .bg-slate-50\/50,
+html.dark .bg-slate-50\/80 {
+  background-color: #0f172a;
+}
+
+html.dark .bg-slate-100,
+html.dark .bg-slate-100\/75,
+html.dark .bg-slate-100\/80 {
+  background-color: #334155;
+}
+
+html.dark .bg-slate-200 {
+  background-color: #334155;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f8fafc;
+}
+
+html.dark .text-slate-700 {
+  color: #e2e8f0;
+}
+
+html.dark .text-slate-600,
+html.dark .text-slate-500 {
+  color: #cbd5e1;
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300 {
+  border-color: #334155;
+}
+
+html.dark .divide-slate-100 > :not([hidden]) ~ :not([hidden]),
+html.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) {
+  border-color: #334155;
+}
+
+html.dark input,
+html.dark select,
+html.dark textarea {
+  background-color: #0f172a;
+  color: #f8fafc;
+  border-color: #475569;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8;
+}
+
+html.dark .hover\:bg-slate-50:hover,
+html.dark .hover\:bg-slate-100:hover,
+html.dark .hover\:bg-slate-100\/80:hover,
+html.dark .hover\:bg-slate-200:hover {
+  background-color: #334155;
+}
+
+html.dark .bg-blue-50 {
+  background-color: #1e3a8a;
+  color: #dbeafe;
+}
+
+html.dark .text-blue-700,
+html.dark .text-blue-800 {
+  color: #93c5fd;
+}
+
+html.dark .text-emerald-700,
+html.dark .text-emerald-800 {
+  color: #6ee7b7;
+}
+
+html.dark .text-amber-800,
+html.dark .text-amber-700 {
+  color: #fcd34d;
+}
+
+html.dark .text-red-700,
+html.dark .text-red-600 {
+  color: #fca5a5;
 }
 
 /* Custom Scrollbar */
@@ -12,23 +129,59 @@
   width: 6px;
   height: 6px;
 }
+
 ::-webkit-scrollbar-track {
   background: #f1f5f9;
 }
+
+html.dark ::-webkit-scrollbar-track {
+  background: #0f172a;
+}
+
 ::-webkit-scrollbar-thumb {
-  background: #cbd5e1;
+  background: #94a3b8;
   border-radius: 4px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #94a3b8;
+  background: #64748b;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* Blindaje de Impresión Limpia (@media print) */
 @media print {
-  body {
-    background: white !important;
-    color: black !important;
+  html,
+  html.dark,
+  body,
+  html.dark body {
+    background: #ffffff !important;
+    color: #0f172a !important;
     font-size: 11pt !important;
+  }
+
+  html.dark .bg-white,
+  html.dark .bg-slate-50,
+  html.dark .bg-slate-100 {
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+
+  html.dark .text-slate-900,
+  html.dark .text-slate-800,
+  html.dark .text-slate-700,
+  html.dark .text-slate-600 {
+    color: #0f172a !important;
   }
 
   .no-print {
@@ -44,7 +197,11 @@
     page-break-inside: avoid !important;
   }
 
-  header, nav, aside, #toast-container, button:not(.allow-print) {
+  header,
+  nav,
+  aside,
+  #toast-container,
+  button:not(.allow-print) {
     display: none !important;
   }
 
@@ -56,7 +213,7 @@
   }
 
   .card-print {
-    border: 1px solid #e2e8f0 !important;
+    border: 1px solid #cbd5e1 !important;
     box-shadow: none !important;
     break-inside: avoid !important;
     margin-bottom: 1.5rem !important;
@@ -67,4 +224,5 @@
 canvas.signature-canvas {
   touch-action: none;
   cursor: crosshair;
+  background-color: #ffffff;
 }

@@ -30,10 +30,10 @@ export const STANDARD_SKILLS = [
 ];
 
 export const SKILL_LEVELS = {
-  1: { level: 1, label: 'Básico', badgeClass: 'bg-slate-100 text-slate-700' },
-  2: { level: 2, label: 'Intermedio', badgeClass: 'bg-blue-100 text-blue-700 font-medium' },
-  3: { level: 3, label: 'Avanzado', badgeClass: 'bg-emerald-100 text-emerald-800 font-semibold' },
-  4: { level: 4, label: 'Experto / Capacitador', badgeClass: 'bg-purple-100 text-purple-900 font-bold' }
+  1: { level: 1, label: 'Básico', badgeClass: 'bg-slate-200 text-slate-800' },
+  2: { level: 2, label: 'Intermedio', badgeClass: 'bg-blue-100 text-blue-800 font-medium' },
+  3: { level: 3, label: 'Avanzado', badgeClass: 'bg-emerald-100 text-emerald-900 font-semibold' },
+  4: { level: 4, label: 'Experto / Capacitador', badgeClass: 'bg-teal-100 text-teal-900 font-bold' }
 };
 
 export class SkillsEngine {

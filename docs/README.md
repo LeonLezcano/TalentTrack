@@ -6,6 +6,9 @@ Bienvenido al repositorio central de documentación de **TalentTrack**, platafor
 
 ## 📑 Índice de Documentos Técnicos y Estratégicos
 
+### 0. Sistema de Diseño & Tokens UI
+* **[DESIGN.md](../DESIGN.md)**: Tokens cromáticos WCAG AA (claro/oscuro), escala tipográfica, reglas de accesibilidad (`:focus-visible`, `.touch-target`) y jerarquía plana de componentes.
+
 ### 1. 📊 Auditoría & Estrategia Comercial (Hormozi)
 * 📄 **[audit_and_hormozi_pricing.md](./audit_and_hormozi_pricing.md)**
   * Auditoría exhaustiva de capacidades del producto frente a la competencia de Latinoamérica (**Buk, Humand, Sesame HR, Factorial**).

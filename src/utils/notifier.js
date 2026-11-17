@@ -22,24 +22,32 @@ export class Notifier {
     }
 
     const toast = document.createElement('div');
-    toast.className = 'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl text-sm font-medium transition-all transform translate-y-4 opacity-0 border';
+    toast.setAttribute('role', 'status');
+    toast.setAttribute('aria-live', 'polite');
+    toast.className = 'pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg text-sm font-medium transition-all transform translate-y-4 opacity-0 border';
 
     let colorStyles = 'bg-slate-900 text-white border-slate-700';
-    let icon = 'ℹ️';
+    let label = 'INFO';
 
     if (type === 'success') {
-      colorStyles = 'bg-emerald-900 text-emerald-100 border-emerald-700';
-      icon = '✅';
+      colorStyles = 'bg-emerald-900 text-emerald-50 border-emerald-700';
+      label = 'OK';
     } else if (type === 'warning') {
-      colorStyles = 'bg-amber-900 text-amber-100 border-amber-700';
-      icon = '⚠️';
-    } else if (type === 'danger') {
-      colorStyles = 'bg-rose-900 text-rose-100 border-rose-700';
-      icon = '🚨';
+      colorStyles = 'bg-amber-900 text-amber-50 border-amber-700';
+      label = 'AVISO';
+    } else if (type === 'danger' || type === 'error') {
+      colorStyles = 'bg-red-900 text-red-50 border-red-700';
+      label = 'ERROR';
     }
 
     toast.className += ` ${colorStyles}`;
-    toast.textContent = `${icon} ${message}`;
+    const badge = document.createElement('span');
+    badge.className = 'text-xs font-bold tracking-wide px-1.5 py-0.5 rounded bg-white/15 shrink-0';
+    badge.textContent = label;
+    const msgSpan = document.createElement('span');
+    msgSpan.textContent = String(message || '');
+    toast.appendChild(badge);
+    toast.appendChild(msgSpan);
 
     container.appendChild(toast);
 

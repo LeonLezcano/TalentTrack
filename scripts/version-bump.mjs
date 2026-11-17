@@ -9,7 +9,7 @@ const projectRoot = path.resolve(__dirname, '..');
 const packageJsonPath = path.join(projectRoot, 'package.json');
 const publicDir = path.join(projectRoot, 'public');
 const versionJsonPath = path.join(publicDir, 'version.json');
-const swPath = path.join(projectRoot, 'service-worker.js');
+const swPath = path.join(projectRoot, 'sw.js');
 
 if (!fs.existsSync(publicDir)) {
   fs.mkdirSync(publicDir, { recursive: true });
@@ -39,10 +39,10 @@ const versionData = {
 };
 fs.writeFileSync(versionJsonPath, JSON.stringify(versionData, null, 2) + '\n');
 
-// Actualizar nombre de cache en service-worker.js si existe
+// Actualizar nombre de cache en sw.js si existe
 if (fs.existsSync(swPath)) {
   let swContent = fs.readFileSync(swPath, 'utf-8');
-  swContent = swContent.replace(/const CACHE_NAME = 'talenttrack-v[^']+';/, `const CACHE_NAME = 'talenttrack-v${nextVersion}';`);
+  swContent = swContent.replace(/const CACHE_NAME = 'talenttrack-(?:cache-)?v[^']+';/, `const CACHE_NAME = 'talenttrack-cache-v${nextVersion}';`);
   fs.writeFileSync(swPath, swContent);
 }
 

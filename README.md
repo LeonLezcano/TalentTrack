@@ -1,6 +1,6 @@
 # 👥 TalentTrack — SaaS de Recursos Humanos, Liquidación de Sueldos, EPP, Vacaciones & Capacitaciones
 
-> **Versión:** `v1.0.11` • **Estándar:** `AiAppFactory Standard` • **Arquitectura:** PWA Offline-First Multi-Empresa • **Tests:** 204/204 (100% PASS) • **AppSec:** 100/100 (0 vulnerabilidades)
+> **Versión:** `v1.0.12` • **Estándar:** `AiAppFactory Standard` • **Arquitectura:** PWA Offline-First Multi-Empresa • **Tests:** 204/204 (100% PASS) • **AppSec:** 100/100 (0 vulnerabilidades)
 
 **TalentTrack** es una plataforma SaaS de Recursos Humanos diseñada para empresas operativas (logística, alimentos, industria, distribución y construcción) que necesitan liquidar haberes multiconvenio (LCT 20.744) bajo las escalas paritarias de los 5 CCTs más importantes de Argentina, exportar el archivo plano normativo de 500 bytes para el **Libro de Sueldos Digital (LSD ARCA / AFIP)**, emitir recibos de sueldo oficiales (Art. 140 LCT) con constancia de acreditación bancaria (Art. 124 LCT) y firma digital táctil con validez judicial (Res. MTEySS 346/2019 y Ley 25.506), gestionar el ciclo completo de vacaciones y licencias médicas con cálculo de antigüedad y adjunto de certificados, controlar entregas de EPP bajo Resolución SRT 299/11 con constancias selladas criptográficamente, despachar alertas preventivas por WhatsApp, y monitorear habilitaciones bajo un estricto semáforo preventivo.
 
@@ -44,11 +44,12 @@
 
 ## 🌟 Capacidades Clave del Sistema
 
-### 1. 🧭 Interfaz de Usuario Moderna, Responsive & Barra Lateral Colapsable
-- **Menú Lateral Minimalista (White / Light-Gray Theme):** Navegación lateral limpia con bordes sutiles, agrupando módulos en *Operaciones Diarias* y *Desarrollo & Normativa*.
-- **Colapso a Modo Iconos en Desktop:** En pantallas de escritorio, la barra lateral puede colapsarse de `w-64` a `w-20` con un clic, optimizando el área visual de trabajo mientras preserva tooltips informativos.
-- **Drawer Deslizante en Smartphones:** En pantallas móviles, cuenta con cabecera compacta, botón hamburguesa (`☰`) y panel deslizante con fondo translúcido (*backdrop blur*).
-- **Insignias de Estado Blindadas:** Eliminación de roturas de etiquetas (`whitespace-nowrap` + `inline-flex`), garantizando que los estados de semáforo jamás se deformen o dividan a la mitad.
+### 1. Interfaz de Usuario Operativa, Accesible y Offline-First
+- **Sistema de Diseño (`DESIGN.md`):** Paleta consolidada de alto contraste (WCAG AA >= 4.5:1), jerarquía plana sin tarjetas anidadas, iconografía SVG uniforme (sin emojis decorativos en la UI) y escala tipográfica descendente (`h1 > h2 > h3 > body`).
+- **Tema Claro / Oscuro Persistente:** Selector de tema claro/oscuro con persistencia en `localStorage` e impresión limpia forzada sobre fondo blanco (`@media print`).
+- **Accesibilidad y Usabilidad Móvil:** Soporte completo de teclado (`Escape` para cerrar modales, anillo `:focus-visible`, `role="dialog"` / `aria-modal="true"`, asociaciones `<label for>` y `role="tablist"` / `role="tab"`), áreas táctiles >= 44x44px (`.touch-target`) y zoom habilitado en viewport móvil.
+- **PWA Offline-First & Anti-Stale:** CSS Tailwind compilado localmente en `styles.css` (cero CDN externo, CSP sin `'unsafe-inline'`), Service Worker `/sw.js` con estrategia *Network-First* para HTML/`version.json` y *Cache-First* para assets estáticos, y cabecera `Cache-Control: no-cache, no-store, must-revalidate` en `firebase.json`.
+- **Transparencia de Datos (`[DEMO]`):** Registros de muestra etiquetados explícitamente como `[DEMO]` con botón de purga/restauración, sin telemetría IP simulada ni calificaciones pre-aprobadas sin evaluación real.
 - **WakeLock Limpio sin Ruido:** Optimización del ciclo de vida de pantalla activa para roles de campo/conducción con cero spam en la consola del navegador.
 
 ### 1. 🔐 Autenticación Robusta & Cero Fachadas (Reglas 1, 23 & 24)
@@ -129,28 +130,34 @@
 
 ```
 TalentTrack/
-├── index.html                  # Shell SPA y vistas principales
+├── index.html                  # Shell SPA y vistas principales (CSP estricto sin CDN)
+├── styles.css                  # Tailwind CSS compilado y minificado para modo offline
+├── tailwind.config.cjs         # Configuración local de Tailwind (light/dark)
+├── DESIGN.md                   # Tokens de diseño, paleta WCAG AA y tipografía
 ├── package.json                # Configuración y scripts pnpm
-├── firebase.json               # Hosting y cabeceras estrictas CSP
+├── firebase.json               # Hosting, CSP sin unsafe-inline y no-cache para /sw.js
 ├── firestore.rules             # Reglas de seguridad RBAC y multi-tenant
-├── service-worker.js           # PWA offline-first caching
+├── sw.js                       # PWA offline-first (Network-First HTML / Cache-First assets)
 ├── manifest.json               # Manifiesto PWA para instalación móvil
 ├── src/
-│   ├── main.js                 # Controlador principal y enrutador SPA
+│   ├── main.js                 # Controlador principal, modales accesibles y enrutador SPA
+│   ├── input.css               # Entrada Tailwind + focus-visible, reduced-motion y print
+│   ├── sw-register.js          # Registro externo del Service Worker
 │   ├── state/
 │   │   ├── store.js            # Tienda reactiva central y persistencia
-│   │   └── initialData.js      # Seed realista con empresas de logística y alimentos
+│   │   └── initialData.js      # Seed realista [DEMO] con empresas de logística y alimentos
 │   ├── modules/
 │   │   ├── compliance/         # Motor de semáforo de vencimientos
 │   │   ├── skills/             # Motor de competencias y Talent Hunter
 │   │   ├── training/           # Motor LMS y cursos obligatorios
 │   │   └── reports/            # Exportador universal CSV con UTF-8 BOM
 │   ├── utils/
+│   │   ├── icons.js            # Registro uniforme de íconos SVG inline
 │   │   ├── sanitizer.js        # Blindaje XSS con renderTemplate (0 innerHTML)
 │   │   ├── signature.js        # Canvas táctil y hash forense SHA-256
-│   │   └── notifier.js         # Toasts reactivos y Screen Wake Lock
+│   │   └── notifier.js         # Toasts reactivos accesibles y Screen Wake Lock
 │   └── styles/
-│       └── app.css             # Estilos utilitarios y @media print
+│       └── app.css             # Estilos base, contraste oscuro y @media print
 ├── tests/
 │   ├── run_tests.js            # Ejecutor central multi-capa
 │   ├── unit.test.js            # Capa 1: Algoritmos y fuzzing
