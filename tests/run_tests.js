@@ -9,6 +9,7 @@ import { runIntegrationTests } from './integration.test.js';
 import { runComponentTests } from './components.test.js';
 import { runSecurityTests } from './security.test.js';
 import { runE2ETests } from './e2e.test.js';
+import { store } from '../src/state/store.js';
 
 class TestHarness {
   constructor() {
@@ -66,6 +67,17 @@ async function main() {
     // Capa 5: Pruebas End-to-End
     harness.setLayer('Capa 5: Pruebas E2E (Flujo: Alta -> Alerta Vencimiento -> Curso -> Firma -> CSV)');
     await runE2ETests(harness);
+
+    // Cloud-First Sync (Regla #23)
+    const ttCalls = { getAll: 0, create: 0 };
+    const ttRemote = new Map();
+    const ttAdapter = {
+      async getAll() { ttCalls.getAll++; return Array.from(ttRemote.values()); },
+      async create(_col, data, id) { ttCalls.create++; ttRemote.set(id, data); }
+    };
+    store.configureRemote({ adapter: ttAdapter, uid: 'uid-talent-1' });
+    const ttSync = await store.syncWithCloud();
+    harness.assert(ttSync.source === 'cloud' && ttCalls.getAll >= 1, 'Cloud-First (Regla #23): Store sincroniza empleados contra adaptador remoto');
 
   } catch (err) {
     console.error('\n💥 Excepción fatal durante la ejecución de pruebas:', err);

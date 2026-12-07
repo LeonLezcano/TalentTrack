@@ -8,6 +8,7 @@ import { INITIAL_COMPANIES, INITIAL_USERS, INITIAL_EMPLOYEES, INITIAL_COURSES, I
 import { LeaveEngine } from '../modules/leaves/leaveEngine.js';
 import { PayrollEngine } from '../modules/payroll/payrollEngine.js';
 import { CCT_CATALOG } from '../modules/payroll/cctCatalog.js';
+import { CloudFirstFirestoreSyncEngine } from './cloudSync.engine.js';
 
 const STORAGE_KEY_PREFIX = 'talenttrack_vault_';
 const PURGE_FLAG_KEY = 'mipcontrol_demo_purged';
@@ -27,6 +28,29 @@ class Store {
     this.listeners = new Set();
     this.isInitialized = false;
     this._memoryFallbackStorage = new Map();
+    this.tombstones = new Set();
+    this.remote = { adapter: null, uid: null, collectionName: 'talenttrack_employees' };
+  }
+
+  configureRemote({ adapter, uid, collectionName = 'talenttrack_employees' } = {}) {
+    this.remote = { adapter: adapter || null, uid: uid || null, collectionName };
+  }
+
+  async syncWithCloud() {
+    const res = await CloudFirstFirestoreSyncEngine.syncDedicatedCollection({
+      adapter: this.remote.adapter,
+      uid: this.remote.uid,
+      collectionName: this.remote.collectionName,
+      ownerField: 'ownerId',
+      localItems: this.employees || [],
+      tombstones: this.tombstones,
+      schemaVersion: 1
+    });
+    if (res.source === 'cloud') {
+      this.employees = res.items;
+      this.notify();
+    }
+    return res;
   }
 
   init() {
